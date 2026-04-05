@@ -14,6 +14,14 @@ const transporter = nodemailer.createTransport({
     }
 });
 
+app.get('/', (req, res) => {
+    res.sendFile(__dirname + '/index.html');
+});
+
+app.get('/index.html', (req, res) => {
+    res.sendFile(__dirname + '/index.html');
+});
+
 app.post('/api/contact', async (req, res) => {
     const { name, email, phone, intent } = req.body;
 
